@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGlobaledus_P3_occupations_01</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B3A6B;
+    --orange: #F47920;
+    --green: #4CAF50;
+    --light: #FFF8F0;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 20px rgba(27,58,107,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Baloo 2', cursive;
+    background: linear-gradient(135deg, #1B3A6B 0%, #2a5298 60%, #F47920 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 40px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    width: 100%;
+    background: var(--navy);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+  }
+  .logo-area { display: flex; align-items: center; gap: 12px; }
+  .logo-circle {
+    width: 44px; height: 44px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: white; letter-spacing: -1px;
+  }
+  .header-title { color: white; font-size: 1rem; font-weight: 700; line-height: 1.2; }
+  .header-sub { color: rgba(255,255,255,0.65); font-size: 0.75rem; font-weight: 400; }
+  .score-badge {
+    background: var(--orange);
+    color: white;
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── MENU ── */
+  #menu-screen {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 20px;
+    padding: 40px 20px;
+    max-width: 520px; width: 100%;
+    margin-top: 20px;
+  }
+  .menu-title {
+    font-size: 2rem; font-weight: 800; color: white;
+    text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .menu-sub { color: rgba(255,255,255,0.8); font-size: 1rem; text-align: center; }
+  .hindi-title {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 1.5rem; color: var(--orange); font-weight: 700;
+    text-align: center;
+  }
+  .mode-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px; width: 100%;
+  }
+  @media (max-width: 520px) {
+    .mode-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .mode-btn {
+    background: white; border: none; border-radius: 18px;
+    padding: 20px 14px; cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    color: var(--navy); font-family: 'Baloo 2', cursive;
+  }
+  .mode-btn:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(27,58,107,0.22); }
+  .mode-btn .emoji { font-size: 2.2rem; }
+  .mode-btn .mode-name { font-size: 0.95rem; font-weight: 700; }
+  .mode-btn .mode-desc { font-size: 0.72rem; color: #666; font-weight: 400; text-align: center; }
+
+  /* ── GAME SCREEN ── */
+  #game-screen { display: none; width: 100%; max-width: 620px; padding: 0 16px; }
+
+  .progress-bar-wrap {
+    width: 100%; background: rgba(255,255,255,0.25);
+    border-radius: 20px; height: 8px; margin: 16px 0;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--orange);
+    border-radius: 20px; transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: white; border-radius: 24px;
+    padding: 28px 24px; box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .q-label {
+    font-size: 0.75rem; font-weight: 700; color: var(--orange);
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;
+  }
+  .q-main {
+    font-size: 2rem; font-weight: 800; color: var(--navy);
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    line-height: 1.3;
+  }
+  .q-main.english { font-family: 'Baloo 2', cursive; font-size: 1.7rem; }
+  .q-sub {
+    font-size: 0.88rem; color: #888; margin-top: 8px;
+    font-family: 'Baloo 2', cursive;
+  }
+
+  .options-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-bottom: 16px;
+  }
+  .opt-btn {
+    background: white; border: 2.5px solid #e0e8f0;
+    border-radius: 16px; padding: 16px 10px;
+    cursor: pointer; font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--navy);
+    transition: all 0.15s; line-height: 1.3;
+    box-shadow: 0 2px 8px rgba(27,58,107,0.07);
+  }
+  .opt-btn.english-opt { font-family: 'Baloo 2', cursive; font-size: 1rem; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--orange); background: #fff8f0; transform: scale(1.02); }
+  .opt-btn.correct { background: #e8f5e9; border-color: var(--green); color: #2e7d32; }
+  .opt-btn.wrong { background: #ffebee; border-color: #ef5350; color: #c62828; }
+  .opt-btn:disabled { cursor: default; }
+
+  .feedback-msg {
+    text-align: center; font-size: 1.1rem; font-weight: 700;
+    min-height: 36px; padding: 6px;
+    border-radius: 12px; margin-bottom: 10px;
+    transition: all 0.3s;
+  }
+  .feedback-msg.show-correct { background: #e8f5e9; color: #2e7d32; }
+  .feedback-msg.show-wrong { background: #ffebee; color: #c62828; }
+
+  .next-btn {
+    width: 100%; background: var(--navy); color: white;
+    border: none; border-radius: 16px; padding: 16px;
+    font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 700;
+    cursor: pointer; transition: background 0.2s, transform 0.1s;
+    display: none;
+  }
+  .next-btn:hover { background: var(--orange); transform: scale(1.01); }
+
+  /* ── MATCH MODE ── */
+  .match-container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    align-items: start;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-item {
+    background: white; border: 2.5px solid #e0e8f0;
+    border-radius: 14px; padding: 12px 10px;
+    cursor: pointer; font-weight: 600; color: var(--navy);
+    text-align: center; font-size: 0.95rem;
+    transition: all 0.18s; box-shadow: 0 2px 6px rgba(27,58,107,0.07);
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    height: 64px;
+  }
+  .match-item.english-item { font-family: 'Baloo 2', cursive; }
+  .match-item.selected { border-color: var(--orange); background: #fff3e0; }
+  .match-item.matched { background: #e8f5e9; border-color: var(--green); cursor: default; opacity: 0.7; }
+  .match-item.wrong-flash { border-color: #ef5350; background: #ffebee; animation: shake 0.3s; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
+  }
+
+  /* ── RESULT SCREEN ── */
+  #result-screen {
+    display: none; flex-direction: column; align-items: center;
+    gap: 18px; padding: 30px 20px;
+    max-width: 520px; width: 100%;
+  }
+  .result-card {
+    background: white; border-radius: 24px;
+    padding: 32px 28px; width: 100%;
+    box-shadow: var(--shadow); text-align: center;
+  }
+  .result-emoji { font-size: 4rem; margin-bottom: 10px; }
+  .result-title { font-size: 1.8rem; font-weight: 800; color: var(--navy); }
+  .result-score { font-size: 3.5rem; font-weight: 800; color: var(--orange); }
+  .result-sub { color: #888; font-size: 0.95rem; margin-top: 4px; }
+  .stars { font-size: 2rem; margin: 10px 0; letter-spacing: 4px; }
+  .result-actions { display: flex; gap: 12px; width: 100%; }
+  .res-btn {
+    flex: 1; border: none; border-radius: 16px; padding: 14px;
+    font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: 0.15s;
+  }
+  .res-btn.primary { background: var(--navy); color: white; }
+  .res-btn.primary:hover { background: var(--orange); }
+  .res-btn.secondary { background: #f0f4ff; color: var(--navy); }
+  .res-btn.secondary:hover { background: #e0e8ff; }
+
+  /* ── CONFETTI ── */
+  .confetti-piece {
+    position: fixed; width: 10px; height: 10px;
+    top: -10px; border-radius: 2px;
+    animation: confetti-fall linear forwards;
+    z-index: 9999; pointer-events: none;
+  }
+  @keyframes confetti-fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── FLASHCARD MODE ── */
+  .flashcard-wrap {
+    perspective: 900px; width: 100%; margin-bottom: 20px; cursor: pointer;
+  }
+  .flashcard {
+    width: 100%; min-height: 200px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+    position: relative;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0;
+    background: white; border-radius: 24px;
+    box-shadow: var(--shadow);
+    backface-visibility: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 30px 24px; text-align: center;
+    min-height: 200px;
+  }
+  .fc-back { transform: rotateY(180deg); background: #f0f7ff; }
+  .fc-label { font-size: 0.7rem; font-weight: 700; color: var(--orange); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; }
+  .fc-word { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--navy); }
+  .fc-eng { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+  .fc-desc { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 1rem; color: #555; margin-top: 10px; }
+  .fc-hint { font-size: 0.78rem; color: #aaa; margin-top: 20px; }
+  .fc-nav { display: flex; gap: 12px; width: 100%; }
+  .fc-btn {
+    flex: 1; padding: 13px; border: none; border-radius: 14px;
+    font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; transition: 0.15s;
+  }
+  .fc-btn.prev { background: #f0f4ff; color: var(--navy); }
+  .fc-btn.next { background: var(--navy); color: white; }
+  .fc-btn:hover.prev { background: #dde4ff; }
+  .fc-btn:hover.next { background: var(--orange); }
+  .fc-counter { text-align: center; color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 8px 0; }
+  .fc-score-row {
+    display: flex; gap: 12px; width: 100%; margin-top: 4px;
+  }
+  .fc-score-btn {
+    flex: 1; border: none; border-radius: 16px; padding: 16px 10px;
+    font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1rem;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .fc-score-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+  .fc-score-btn.knew { background: #4CAF50; color: white; }
+  .fc-score-btn.didnt { background: #FF6B6B; color: white; }
+  .fc-score-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+  .fc-mini-score {
+    text-align: center; color: rgba(255,255,255,0.9);
+    font-size: 0.85rem; font-weight: 600; margin-top: 2px;
+  }
+
+  .back-btn {
+    background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4);
+    color: white; border-radius: 12px; padding: 8px 20px;
+    font-family: 'Baloo 2', cursive; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: 0.15s; margin: 10px 0;
+    align-self: flex-start;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.3); }
+
+  @media (max-width: 480px) {
+    .q-main { font-size: 1.6rem; }
+    .options-grid { grid-template-columns: 1fr; }
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-circle">iG</div>
+    <div>
+      <div class="header-title">IGlobal Educational Services</div>
+      <div class="header-sub">Primary 3 · Hindi Occupations</div>
+    </div>
+  </div>
+  <div class="score-badge" id="live-score">⭐ 0</div>
+</header>
+
+<!-- MENU -->
+<div id="menu-screen">
+  <div class="menu-title">व्यावसायिक संज्ञाएँ</div>
+  <div class="hindi-title">Occupations Vocabulary</div>
+  <div class="menu-sub">Choose a game mode to start learning!</div>
+  <div class="mode-grid">
+    <button class="mode-btn" onclick="startGame('mcq-hindi-hindi')">
+      <span class="emoji">🇮🇳</span>
+      <span class="mode-name">MCQ – हिंदी</span>
+      <span class="mode-desc">काम पढ़ो, सही संज्ञा चुनो</span>
+    </button>
+    <button class="mode-btn" onclick="startGame('mcq-hindi')">
+      <span class="emoji">🔤</span>
+      <span class="mode-name">MCQ – Hindi</span>
+      <span class="mode-desc">Pick the correct Hindi word</span>
+    </button>
+    <button class="mode-btn" onclick="startGame('mcq-english')">
+      <span class="emoji">🌐</span>
+      <span class="mode-name">MCQ – English</span>
+      <span class="mode-desc">Pick the correct English word</span>
+    </button>
+    <button class="mode-btn" onclick="startGame('match')">
+      <span class="emoji">🔗</span>
+      <span class="mode-name">Match It!</span>
+      <span class="mode-desc">Match Hindi ↔ English pairs</span>
+    </button>
+    <button class="mode-btn" onclick="startGame('flashcard')">
+      <span class="emoji">🃏</span>
+      <span class="mode-name">Flashcards</span>
+      <span class="mode-desc">Flip and learn all 20 words</span>
+    </button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="game-screen">
+  <button class="back-btn" onclick="goMenu()">← Menu</button>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar"></div></div>
+
+  <!-- MCQ -->
+  <div id="mcq-area">
+    <div class="question-card">
+      <div class="q-label" id="q-label">Question</div>
+      <div class="q-main" id="q-main"></div>
+      <div class="q-sub" id="q-sub"></div>
+    </div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback-msg" id="feedback-msg"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next →</button>
+  </div>
+
+  <!-- MATCH -->
+  <div id="match-area" style="display:none">
+    <div class="question-card" style="margin-bottom:14px">
+      <div class="q-label">Match It!</div>
+      <div style="font-size:1rem;color:#555">Tap a Hindi word, then its English match</div>
+    </div>
+    <div class="match-container">
+      <div class="match-col" id="hindi-col"></div>
+      <div class="match-col" id="english-col"></div>
+    </div>
+    <div class="feedback-msg" id="match-feedback" style="margin-top:12px"></div>
+  </div>
+
+  <!-- FLASHCARD -->
+  <div id="fc-area" style="display:none">
+    <div class="fc-counter" id="fc-counter"></div>
+    <div class="fc-mini-score" id="fc-mini-score">✅ 0 &nbsp;|&nbsp; ❌ 0</div>
+    <div class="flashcard-wrap" onclick="flipCard()">
+      <div class="flashcard" id="flashcard">
+        <div class="fc-face fc-front">
+          <div class="fc-label">व्यावसायिक संज्ञा</div>
+          <div class="fc-word" id="fc-hindi"></div>
+          <div class="fc-hint" id="fc-flip-hint">Tap card to see the answer →</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-label">काम</div>
+          <div class="fc-desc" id="fc-desc"></div>
+          <div style="width:60%;height:2px;background:#dde8f5;border-radius:2px;margin:12px auto;"></div>
+          <div class="fc-label" style="margin-bottom:4px;">In English</div>
+          <div class="fc-eng" id="fc-eng"></div>
+          <div class="fc-hint">Did you know it? Tap below ↓</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-score-row" id="fc-score-row">
+      <button class="fc-score-btn didnt" id="btn-didnt" onclick="fcAnswer(false)" disabled>❌ I didn't know</button>
+      <button class="fc-score-btn knew" id="btn-knew" onclick="fcAnswer(true)" disabled>✅ I knew it!</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result-screen">
+  <div class="result-card">
+    <div class="result-emoji" id="res-emoji">🎉</div>
+    <div class="result-title" id="res-title">Well Done!</div>
+    <div class="result-score" id="res-score">10 / 10</div>
+    <div class="stars" id="res-stars">⭐⭐⭐</div>
+    <div class="result-sub" id="res-sub">Excellent work!</div>
+  </div>
+  <div class="result-actions">
+    <button class="res-btn secondary" onclick="goMenu()">🏠 Menu</button>
+    <button class="res-btn primary" id="res-retry" onclick="retryGame()">🔄 Play Again</button>
+  </div>
+</div>
+
+<script>
+const VOCAB = [
+  { sn:1,  hindi:"गड़रिया",   english:"shepherd",      desc:"भेड़-बकरियों को चराता है" },
+  { sn:2,  hindi:"अध्यापक",   english:"teacher",       desc:"बच्चों को पढ़ाते हैं" },
+  { sn:3,  hindi:"सुनार",     english:"goldsmith",     desc:"सोने-चाँदी के गहने बनाता है" },
+  { sn:4,  hindi:"सपेरा",     english:"snake charmer", desc:"साँप का खेल दिखाता है" },
+  { sn:5,  hindi:"पुलिस",     english:"police",        desc:"चोरों को पकड़ती है" },
+  { sn:6,  hindi:"जोकर",      english:"clown",         desc:"लोगों को हँसाता है" },
+  { sn:7,  hindi:"हलवाई",     english:"confectioner",  desc:"मिठाइयाँ बनाता है" },
+  { sn:8,  hindi:"किसान",     english:"farmer",        desc:"खेती करता है" },
+  { sn:9,  hindi:"कसाई",      english:"butcher",       desc:"मांस काटता व बेचता है" },
+  { sn:10, hindi:"कुली",      english:"porter",        desc:"स्टेशन पर सामान उठाता है" },
+  { sn:11, hindi:"कवि",       english:"poet",          desc:"कविताएँ लिखता है" },
+  { sn:12, hindi:"कुम्हार",   english:"potter",        desc:"मिट्टी के बर्तन बनाता है" },
+  { sn:13, hindi:"चौकीदार",   english:"watchman",      desc:"पहरा देता है" },
+  { sn:14, hindi:"कलाकार",    english:"Artist",        desc:"अपनी कला दिखाता है" },
+  { sn:15, hindi:"चपरासी",    english:"peon",          desc:"दफ़्तर के छोटे-मोटे काम करता है" },
+  { sn:16, hindi:"जादूगर",    english:"magician",      desc:"जादू के खेल दिखाता है" },
+  { sn:17, hindi:"डाकिया",    english:"postman",       desc:"पत्र बाँटता है" },
+  { sn:18, hindi:"चिकित्सक",  english:"doctor",        desc:"मरीज़ों का इलाज करता है" },
+  { sn:19, hindi:"बढ़ई",      english:"carpenter",     desc:"लकड़ी का सामान बनाता है" },
+  { sn:20, hindi:"दुकानदार",  english:"shopkeeper",    desc:"सामान बेचता है" },
+];
+
+let currentMode = '';
+let questions = [];
+let qIndex = 0;
+let score = 0;
+let totalQ = 0;
+
+// ── UTILS ──
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function setScore(s) {
+  score = s;
+  document.getElementById('live-score').textContent = '⭐ ' + score;
+}
+
+function goMenu() {
+  document.getElementById('menu-screen').style.display = 'flex';
+  document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+}
+
+function retryGame() { startGame(currentMode); }
+
+// ── START ──
+function startGame(mode) {
+  currentMode = mode;
+  setScore(0);
+  qIndex = 0;
+  document.getElementById('menu-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'block';
+
+  document.getElementById('mcq-area').style.display = 'none';
+  document.getElementById('match-area').style.display = 'none';
+  document.getElementById('fc-area').style.display = 'none';
+
+  if (mode === 'mcq-hindi' || mode === 'mcq-english' || mode === 'mcq-hindi-hindi') {
+    document.getElementById('mcq-area').style.display = 'block';
+    questions = shuffle(VOCAB).slice(0, 10);
+    totalQ = questions.length;
+    loadQuestion();
+  } else if (mode === 'match') {
+    document.getElementById('match-area').style.display = 'block';
+    document.getElementById('prog-bar').style.width = '100%';
+    loadMatch();
+  } else if (mode === 'flashcard') {
+    document.getElementById('fc-area').style.display = 'block';
+    document.getElementById('prog-bar').style.width = '0%';
+    FC_POOL = shuffle(VOCAB);
+    fcKnew = 0; fcDidnt = 0;
+    loadFlashcard(0);
+  }
+}
+
+// ── MCQ ──
+function loadQuestion() {
+  const pct = (qIndex / totalQ * 100) + '%';
+  document.getElementById('prog-bar').style.width = pct;
+
+  const q = questions[qIndex];
+  const feedback = document.getElementById('feedback-msg');
+  feedback.textContent = '';
+  feedback.className = 'feedback-msg';
+  document.getElementById('next-btn').style.display = 'none';
+
+  if (currentMode === 'mcq-hindi-hindi') {
+    document.getElementById('q-label').textContent = `प्रश्न ${qIndex+1} / ${totalQ}`;
+    document.getElementById('q-main').textContent = q.desc;
+    document.getElementById('q-main').className = 'q-main';
+    document.getElementById('q-sub').textContent = 'सही व्यावसायिक संज्ञा चुनिए';
+
+    const wrong = shuffle(VOCAB.filter(v => v.sn !== q.sn)).slice(0, 3);
+    const opts = shuffle([q, ...wrong]);
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+    opts.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = o.hindi;
+      btn.onclick = () => checkMCQ(btn, o.sn === q.sn, q);
+      grid.appendChild(btn);
+    });
+  } else if (currentMode === 'mcq-hindi') {
+    document.getElementById('q-label').textContent = `Question ${qIndex+1} of ${totalQ}`;
+    document.getElementById('q-main').textContent = q.english;
+    document.getElementById('q-main').className = 'q-main english';
+    document.getElementById('q-sub').textContent = 'Choose the correct Hindi word (हिंदी शब्द चुनें)';
+
+    // 4 options: correct + 3 random wrong
+    const wrong = shuffle(VOCAB.filter(v => v.sn !== q.sn)).slice(0, 3);
+    const opts = shuffle([q, ...wrong]);
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+    opts.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = o.hindi;
+      btn.onclick = () => checkMCQ(btn, o.sn === q.sn, q);
+      grid.appendChild(btn);
+    });
+  } else {
+    document.getElementById('q-label').textContent = `Question ${qIndex+1} of ${totalQ}`;
+    document.getElementById('q-main').textContent = q.hindi;
+    document.getElementById('q-main').className = 'q-main';
+    document.getElementById('q-sub').textContent = q.desc;
+
+    const wrong = shuffle(VOCAB.filter(v => v.sn !== q.sn)).slice(0, 3);
+    const opts = shuffle([q, ...wrong]);
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+    opts.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn english-opt';
+      btn.textContent = o.english;
+      btn.onclick = () => checkMCQ(btn, o.sn === q.sn, q);
+      grid.appendChild(btn);
+    });
+  }
+}
+
+function checkMCQ(btn, correct, q) {
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const feedback = document.getElementById('feedback-msg');
+  if (correct) {
+    btn.classList.add('correct');
+    feedback.textContent = '✅ Correct! शाबाश!';
+    feedback.className = 'feedback-msg show-correct';
+    setScore(score + 10);
+  } else {
+    btn.classList.add('wrong');
+    // highlight correct
+    allBtns.forEach(b => {
+      const txt = b.textContent;
+      if (currentMode === 'mcq-hindi' && txt === q.hindi) b.classList.add('correct');
+      if (currentMode === 'mcq-hindi-hindi' && txt === q.hindi) b.classList.add('correct');
+      if (currentMode === 'mcq-english' && txt.toLowerCase() === q.english.toLowerCase()) b.classList.add('correct');
+    });
+    feedback.textContent = '❌ Try again next time!';
+    feedback.className = 'feedback-msg show-wrong';
+  }
+  document.getElementById('next-btn').style.display = 'block';
+}
+
+function nextQuestion() {
+  qIndex++;
+  if (qIndex >= totalQ) {
+    showResult();
+  } else {
+    loadQuestion();
+  }
+}
+
+// ── MATCH ──
+let matchSelected = null;
+let matchedCount = 0;
+const MATCH_SIZE = 6;
+
+function loadMatch() {
+  matchSelected = null;
+  matchedCount = 0;
+  const pool = shuffle(VOCAB).slice(0, MATCH_SIZE);
+  const hindiItems = shuffle(pool);
+  const engItems = shuffle(pool);
+
+  const hCol = document.getElementById('hindi-col');
+  const eCol = document.getElementById('english-col');
+  hCol.innerHTML = ''; eCol.innerHTML = '';
+  document.getElementById('match-feedback').textContent = '';
+  document.getElementById('match-feedback').className = 'feedback-msg';
+
+  hindiItems.forEach(v => {
+    const hEl = document.createElement('div');
+    hEl.className = 'match-item';
+    hEl.textContent = v.hindi;
+    hEl.dataset.sn = v.sn;
+    hEl.dataset.side = 'hindi';
+    hEl.onclick = () => matchClick(hEl);
+    hCol.appendChild(hEl);
+  });
+
+  engItems.forEach(v => {
+    const eEl = document.createElement('div');
+    eEl.className = 'match-item english-item';
+    eEl.textContent = v.english;
+    eEl.dataset.sn = v.sn;
+    eEl.dataset.side = 'english';
+    eEl.onclick = () => matchClick(eEl);
+    eCol.appendChild(eEl);
+  });
+}
+
+function matchClick(el) {
+  if (el.classList.contains('matched')) return;
+  const fb = document.getElementById('match-feedback');
+
+  if (!matchSelected) {
+    if (matchSelected) matchSelected.classList.remove('selected');
+    matchSelected = el;
+    el.classList.add('selected');
+    return;
+  }
+
+  // same side — reselect
+  if (matchSelected.dataset.side === el.dataset.side) {
+    matchSelected.classList.remove('selected');
+    matchSelected = el;
+    el.classList.add('selected');
+    return;
+  }
+
+  // check match
+  if (matchSelected.dataset.sn === el.dataset.sn) {
+    matchSelected.classList.remove('selected');
+    matchSelected.classList.add('matched');
+    el.classList.add('matched');
+    matchSelected = null;
+    matchedCount++;
+    setScore(score + 10);
+    fb.textContent = '✅ Great match! शाबाश!';
+    fb.className = 'feedback-msg show-correct';
+    if (matchedCount >= MATCH_SIZE) {
+      setTimeout(showResult, 800);
+    }
+  } else {
+    const prev = matchSelected;
+    prev.classList.remove('selected');
+    prev.classList.add('wrong-flash');
+    el.classList.add('wrong-flash');
+    fb.textContent = '❌ Not a match. Try again!';
+    fb.className = 'feedback-msg show-wrong';
+    setTimeout(() => {
+      prev.classList.remove('wrong-flash');
+      el.classList.remove('wrong-flash');
+    }, 400);
+    matchSelected = null;
+  }
+}
+
+// ── FLASHCARD ──
+let fcIndex = 0;
+let fcFlipped = false;
+let fcKnew = 0;
+let fcDidnt = 0;
+let FC_POOL = [];
+
+function loadFlashcard(idx) {
+  fcIndex = idx;
+  fcFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  const v = FC_POOL[idx];
+  document.getElementById('fc-hindi').textContent = v.hindi;
+  document.getElementById('fc-desc').textContent = v.desc;
+  document.getElementById('fc-eng').textContent = v.english;
+  document.getElementById('fc-counter').textContent = `Card ${idx+1} of ${FC_POOL.length}`;
+  document.getElementById('fc-mini-score').innerHTML = `✅ ${fcKnew} &nbsp;|&nbsp; ❌ ${fcDidnt}`;
+  const pct = (idx / FC_POOL.length * 100) + '%';
+  document.getElementById('prog-bar').style.width = pct;
+  // Lock buttons until card is flipped
+  document.getElementById('btn-knew').disabled = true;
+  document.getElementById('btn-didnt').disabled = true;
+  document.getElementById('btn-knew').style.opacity = '0.4';
+  document.getElementById('btn-didnt').style.opacity = '0.4';
+}
+
+function flipCard() {
+  if (fcFlipped) return; // only flip once; buttons handle next
+  fcFlipped = true;
+  document.getElementById('flashcard').classList.add('flipped');
+  // Unlock scoring buttons
+  document.getElementById('btn-knew').disabled = false;
+  document.getElementById('btn-didnt').disabled = false;
+  document.getElementById('btn-knew').style.opacity = '1';
+  document.getElementById('btn-didnt').style.opacity = '1';
+}
+
+function fcAnswer(knew) {
+  if (knew) {
+    fcKnew++;
+    setScore(score + 10);
+  } else {
+    fcDidnt++;
+  }
+  document.getElementById('fc-mini-score').innerHTML = `✅ ${fcKnew} &nbsp;|&nbsp; ❌ ${fcDidnt}`;
+  // Disable buttons immediately
+  document.getElementById('btn-knew').disabled = true;
+  document.getElementById('btn-didnt').disabled = true;
+
+  const next = fcIndex + 1;
+  if (next >= FC_POOL.length) {
+    setTimeout(() => showResult(true), 400);
+  } else {
+    setTimeout(() => loadFlashcard(next), 300);
+  }
+}
+
+// ── RESULT ──
+function showResult(isFlashcard) {
+  document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'flex';
+
+  if (isFlashcard) {
+    const total = FC_POOL.length;
+    const pct = fcKnew / total;
+    const stars = pct >= 0.8 ? '⭐⭐⭐' : pct >= 0.5 ? '⭐⭐' : '⭐';
+    const emoji = pct >= 0.8 ? '🎉' : pct >= 0.5 ? '😊' : '💪';
+    const msg = pct >= 0.8 ? 'Excellent! शाबाश!' : pct >= 0.5 ? 'Good effort! Keep going!' : 'Keep practising — you can do it!';
+    document.getElementById('res-emoji').textContent = emoji;
+    document.getElementById('res-title').textContent = pct >= 0.8 ? 'Well Done!' : 'Keep Practising!';
+    document.getElementById('res-score').textContent = `✅ ${fcKnew} / ${total}`;
+    document.getElementById('res-stars').textContent = stars;
+    document.getElementById('res-sub').textContent = msg;
+    if (pct >= 0.8) launchConfetti();
+  } else {
+    const max = currentMode === 'match' ? MATCH_SIZE * 10 : totalQ * 10;
+    const pct = score / max;
+    const stars = pct >= 0.8 ? '⭐⭐⭐' : pct >= 0.5 ? '⭐⭐' : '⭐';
+    const emoji = pct >= 0.8 ? '🎉' : pct >= 0.5 ? '😊' : '💪';
+    const msg = pct >= 0.8 ? 'Excellent work! शाबाश!' : pct >= 0.5 ? 'Good effort! Keep going!' : 'Keep practising!';
+    document.getElementById('res-emoji').textContent = emoji;
+    document.getElementById('res-title').textContent = pct >= 0.8 ? 'Well Done!' : 'Keep Going!';
+    document.getElementById('res-score').textContent = score + ' / ' + max;
+    document.getElementById('res-stars').textContent = stars;
+    document.getElementById('res-sub').textContent = msg;
+    if (pct >= 0.8) launchConfetti();
+  }
+}
+
+function launchConfetti() {
+  const colors = ['#F47920','#1B3A6B','#4CAF50','#FFD700','#FF6B6B'];
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    el.style.animationDelay = (Math.random() * 0.8) + 's';
+    el.style.width = el.style.height = (8 + Math.random() * 8) + 'px';
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+}
+</script>
+</body>
+</html>
